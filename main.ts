@@ -1,0 +1,10 @@
+import fs from "node:fs";
+const inputDirectory = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const inputName = fs.readdirSync(inputDirectory)[0];
+const text = fs.readFileSync(inputDirectory + "/" + inputName, "utf8");
+const lines = text.split("\n");
+if (text === "" || text.endsWith("\n")) lines.pop();
+const reversedLines = lines.map((line) => [...line].reverse().join(""));
+const output = reversedLines.join("\n") + (reversedLines.length ? "\n" : "");
+fs.writeFileSync(outputDirectory + "/" + inputName.replace(".in", ".out"), output);
